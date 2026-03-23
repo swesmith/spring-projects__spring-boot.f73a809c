@@ -97,13 +97,13 @@ class ElasticCommonSchemaStructuredLogFormatter extends JsonWriterStructuredLogF
 		return result;
 	}
 
-	private static void addMarkers(Set<String> result, Marker marker) {
-		result.add(marker.getName());
-		if (marker.hasParents()) {
-			for (Marker parent : marker.getParents()) {
-				addMarkers(result, parent);
-			}
-		}
-	}
+ private static void addMarkers(Set<String> result, Marker marker) {
+ 	result.add(marker.getName());
+	
+ 		for (Marker parent : marker.getParents()) {
+ 			addMarkers(result, parent);
+ 		}
+	
+ }
 
 }
