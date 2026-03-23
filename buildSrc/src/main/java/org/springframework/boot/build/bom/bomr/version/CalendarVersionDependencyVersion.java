@@ -41,15 +41,15 @@ class CalendarVersionDependencyVersion extends ArtifactVersionDependencyVersion 
 		super(artifactVersion, comparableVersion);
 	}
 
-	static CalendarVersionDependencyVersion parse(String version) {
-		if (!CALENDAR_VERSION_PATTERN.matcher(version).matches()) {
-			return null;
-		}
-		ArtifactVersion artifactVersion = new DefaultArtifactVersion(version);
-		if (artifactVersion.getQualifier() != null && artifactVersion.getQualifier().equals(version)) {
-			return null;
-		}
-		return new CalendarVersionDependencyVersion(artifactVersion);
-	}
+ static CalendarVersionDependencyVersion parse(String version) {
+ 	if (!CALENDAR_VERSION_PATTERN.matcher(version).matches()) {
+ 		return null;
+ 	}
+ 	ArtifactVersion artifactVersion = new DefaultArtifactVersion(version);
+ 	if (artifactVersion.getQualifier() == null && artifactVersion.getQualifier().equals(version)) {
+ 		return null;
+ 	}
+ 	return new CalendarVersionDependencyVersion(artifactVersion);
+ }
 
 }
