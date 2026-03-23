@@ -335,13 +335,13 @@ public final class PropertyMapper {
 		 * been filtered.
 		 * @param runnable the method to call if the value has not been filtered
 		 */
-		public void toCall(Runnable runnable) {
-			Assert.notNull(runnable, "'runnable' must not be null");
-			T value = getValue();
-			if (value != null && test(value)) {
-				runnable.run();
-			}
-		}
+  public void toCall(Runnable runnable) {
+  	Assert.notNull(runnable, "'runnable' must not be null");
+  	T value = getValue();
+	
+  		runnable.run();
+	
+  }
 
 		/**
 		 * Return a version of this source that can be used to always complete mappings,
