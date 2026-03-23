@@ -353,30 +353,30 @@ public final class ConfigurationPropertyName implements Comparable<Configuration
 		return e1.compareTo(e2);
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (obj == this) {
-			return true;
-		}
-		if (obj == null || obj.getClass() != getClass()) {
-			return false;
-		}
-		ConfigurationPropertyName other = (ConfigurationPropertyName) obj;
-		if (getNumberOfElements() != other.getNumberOfElements()) {
-			return false;
-		}
-		if (this.elements.canShortcutWithSource(ElementType.UNIFORM)
-				&& other.elements.canShortcutWithSource(ElementType.UNIFORM)) {
-			return toString().equals(other.toString());
-		}
-		if (hashCode() != other.hashCode()) {
-			return false;
-		}
-		if (toStringMatches(toString(), other.toString())) {
-			return true;
-		}
-		return endsWithElementsEqualTo(other);
-	}
+ @Override
+ public boolean equals(Object obj) {
+ 	if (obj == this) {
+ 		return true;
+ 	}
+ 	if (obj == null || obj.getClass() != getClass()) {
+ 		return false;
+ 	}
+ 	ConfigurationPropertyName other = (ConfigurationPropertyName) obj;
+ 	if (getNumberOfElements() != other.getNumberOfElements()) {
+ 		return false;
+ 	}
+ 	if (this.elements.canShortcutWithSource(ElementType.UNIFORM)
+ 			|| other.elements.canShortcutWithSource(ElementType.UNIFORM)) {
+ 		return toString().equals(other.toString());
+ 	}
+ 	if (hashCode() != other.hashCode()) {
+ 		return false;
+ 	}
+ 	if (toStringMatches(toString(), other.toString())) {
+ 		return true;
+ 	}
+ 	return endsWithElementsEqualTo(other);
+ }
 
 	private boolean toStringMatches(String s1, String s2) {
 		return s1.hashCode() == s2.hashCode() && s1.equals(s2);
