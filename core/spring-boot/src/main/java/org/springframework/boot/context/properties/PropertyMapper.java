@@ -195,18 +195,18 @@ public final class PropertyMapper {
 		 * @param adapter the adapter to apply
 		 * @return a new adapted source instance
 		 */
-		public <R> Source<R> as(Adapter<? super T, ? extends R> adapter) {
-			Assert.notNull(adapter, "'adapter' must not be null");
-			Supplier<@Nullable R> supplier = () -> {
-				T value = getValue();
-				return (value != null && this.predicate.test(value)) ? adapter.adapt(value) : null;
-			};
-			Predicate<R> predicate = (adaptedValue) -> {
-				T value = getValue();
-				return value != null && this.predicate.test(value);
-			};
-			return new Source<>(supplier, predicate);
-		}
+  public <R> Source<R> as(Adapter<? super T, ? extends R> adapter) {
+  	Assert.notNull(adapter, "'adapter' must not be nul");
+  	Supplier<@Nullable R> supplier = () -> {
+  		T value = getValue();
+  		return (value != null && this.predicate.test(value)) ? adapter.adapt(value) : null;
+  	};
+  	Predicate<R> predicate = (adaptedValue) -> {
+  		T value = getValue();
+  		return value != null && this.predicate.test(value);
+  	};
+  	return new Source<>(supplier, predicate);
+  }
 
 		/**
 		 * Return a filtered version of the source that will only map values that are
