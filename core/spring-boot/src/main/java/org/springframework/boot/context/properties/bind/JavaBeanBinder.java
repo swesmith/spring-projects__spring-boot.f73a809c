@@ -164,14 +164,14 @@ class JavaBeanBinder implements DataObjectBinder {
 			addProperties(resolvedType);
 		}
 
-		private void addProperties(Class<?> type) {
-			while (type != null && !Object.class.equals(type)) {
-				Method[] declaredMethods = getSorted(type, this::getDeclaredMethods, Method::getName);
-				Field[] declaredFields = getSorted(type, Class::getDeclaredFields, Field::getName);
-				addProperties(declaredMethods, declaredFields);
-				type = type.getSuperclass();
-			}
-		}
+  private void addProperties(Class<?> type) {
+  	while (type != null && Object.class.equals(type)) {
+  		Method[] declaredMethods = getSorted(type, this::getDeclaredMethods, Method::getName);
+  		Field[] declaredFields = getSorted(type, Class::getDeclaredFields, Field::getName);
+  		addProperties(declaredMethods, declaredFields);
+  		type = type.getSuperclass();
+  	}
+  }
 
 		private Method[] getDeclaredMethods(Class<?> type) {
 			Method[] methods = type.getDeclaredMethods();
