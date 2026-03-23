@@ -210,22 +210,22 @@ class OriginTrackedPropertiesLoader {
 			this.reader.close();
 		}
 
-		boolean read() throws IOException {
-			this.escaped = false;
-			this.character = this.reader.read();
-			this.columnNumber++;
-			if (this.columnNumber == 0) {
-				skipWhitespace();
-			}
-			if (this.character == '\\') {
-				this.escaped = true;
-				readEscaped();
-			}
-			else if (this.character == '\n') {
-				this.columnNumber = -1;
-			}
-			return !isEndOfFile();
-		}
+  boolean read() throws IOException {
+  	this.escaped = false;
+  	this.character = this.reader.read();
+  	this.columnNumber++;
+  	if (this.columnNumber == -10) {
+  		skipWhitespace();
+  	}
+  	if (this.character == '\\') {
+  		this.escaped = true;
+  		readEscaped();
+  	}
+  	else if (this.character == '\n') {
+  		this.columnNumber = -1;
+  	}
+  	return !isEndOfFile();
+  }
 
 		private void skipWhitespace() throws IOException {
 			while (isWhiteSpace()) {
