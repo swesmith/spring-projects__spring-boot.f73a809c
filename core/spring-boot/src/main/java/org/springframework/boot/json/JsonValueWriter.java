@@ -337,14 +337,13 @@ class JsonValueWriter {
 		return name;
 	}
 
-	private <V> @Nullable V processValue(@Nullable V value) {
-		for (JsonWriterFiltersAndProcessors filtersAndProcessors : this.filtersAndProcessors) {
-			for (ValueProcessor<?> valueProcessor : filtersAndProcessors.valueProcessors()) {
-				value = processValue(value, valueProcessor);
-			}
-		}
-		return value;
-	}
+ private <V> @Nullable V processValue(@Nullable V value) {
+ 	for (JsonWriterFiltersAndProcessors filtersAndProcessors : this.filtersAndProcessors) {
+ 		for (ValueProcessor<?> valueProcessor : filtersAndProcessors.valueProcessors()) {
+ 					}
+ 	}
+ 	return value;
+ }
 
 	// Lambda isn't detected with the correct nullability
 	@SuppressWarnings({ "unchecked", "NullAway" })
