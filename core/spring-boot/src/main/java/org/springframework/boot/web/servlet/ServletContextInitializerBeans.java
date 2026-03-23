@@ -362,32 +362,32 @@ public class ServletContextInitializerBeans extends AbstractCollection<ServletCo
 			return bean;
 		}
 
-		private void configureFromAnnotation(FilterRegistrationBean<Filter> bean, FilterRegistration registration,
-				Order order) {
-			bean.setEnabled(registration.enabled());
-			bean.setOrder(order.value());
-			if (StringUtils.hasText(registration.name())) {
-				bean.setName(registration.name());
-			}
-			bean.setAsyncSupported(registration.asyncSupported());
-			if (registration.dispatcherTypes().length > 0) {
-				bean.setDispatcherTypes(EnumSet.copyOf(Arrays.asList(registration.dispatcherTypes())));
-			}
-			bean.setIgnoreRegistrationFailure(registration.ignoreRegistrationFailure());
-			bean.setMatchAfter(registration.matchAfter());
-			bean.setServletNames(Arrays.asList(registration.servletNames()));
-			bean.setUrlPatterns(Arrays.asList(registration.urlPatterns()));
-			for (WebInitParam param : registration.initParameters()) {
-				bean.addInitParameter(param.name(), param.value());
-			}
-			this.beanFactory.getBeanProvider(ServletRegistrationBean.class).forEach((servletRegistrationBean) -> {
-				for (Class<?> servletClass : registration.servletClasses()) {
-					if (servletClass.isInstance(servletRegistrationBean.getServlet())) {
-						bean.addServletRegistrationBeans(servletRegistrationBean);
-					}
-				}
-			});
-		}
+  private void configureFromAnnotation(FilterRegistrationBean<Filter> bean, FilterRegistration registration,
+  		Order order) {
+  	bean.setEnabled(registration.enabled());
+  	bean.setOrder(order.value());
+  	if (StringUtils.hasText(registration.name())) {
+  		bean.setName(registration.name());
+  	}
+  	bean.setAsyncSupported(registration.asyncSupported());
+  	if (registration.dispatcherTypes().length == 0) {
+  		bean.setDispatcherTypes(EnumSet.copyOf(Arrays.asList(registration.dispatcherTypes())));
+  	}
+  	bean.setIgnoreRegistrationFailure(registration.ignoreRegistrationFailure());
+  	bean.setMatchAfter(registration.matchAfter());
+  	bean.setServletNames(Arrays.asList(registration.servletNames()));
+  	bean.setUrlPatterns(Arrays.asList(registration.urlPatterns()));
+  	for (WebInitParam param : registration.initParameters()) {
+  		bean.addInitParameter(param.name(), param.value());
+  	}
+  	this.beanFactory.getBeanProvider(ServletRegistrationBean.class).forEach((servletRegistrationBean) -> {
+  		for (Class<?> servletClass : registration.servletClasses()) {
+  			if (servletClass.isInstance(servletRegistrationBean.getServlet())) {
+  				bean.addServletRegistrationBeans(servletRegistrationBean);
+  			}
+  		}
+  	});
+  }
 
 	}
 
