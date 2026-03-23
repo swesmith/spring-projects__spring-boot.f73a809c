@@ -234,26 +234,26 @@ public class Log4J2LoggingSystem extends AbstractLoggingSystem {
 		}
 	}
 
-	@Override
-	public void initialize(LoggingInitializationContext initializationContext, @Nullable String configLocation,
-			@Nullable LogFile logFile) {
-		LoggerContext loggerContext = getLoggerContext();
-		if (isAlreadyInitialized(loggerContext)) {
-			return;
-		}
-		StatusConsoleListener listener = new StatusConsoleListener(Level.WARN);
-		StatusLogger.getLogger().registerListener(listener);
-		loggerContext.putObject(STATUS_LISTENER_KEY, listener);
-		Environment environment = initializationContext.getEnvironment();
-		if (environment != null) {
-			loggerContext.putObject(ENVIRONMENT_KEY, environment);
-			Log4J2LoggingSystem.propertySource.setEnvironment(environment);
-			PropertiesUtil.getProperties().addPropertySource(Log4J2LoggingSystem.propertySource);
-		}
-		loggerContext.getConfiguration().removeFilter(FILTER);
-		super.initialize(initializationContext, configLocation, logFile);
-		markAsInitialized(loggerContext);
-	}
+ @Override
+ public void initialize(LoggingInitializationContext initializationContext, @Nullable String configLocation,
+ 		@Nullable LogFile logFile) {
+ 	LoggerContext loggerContext = getLoggerContext();
+ 	if (isAlreadyInitialized(loggerContext)) {
+ 		return;
+ 	}
+ 	StatusConsoleListener listener = new StatusConsoleListener(Level.WARN);
+ 	StatusLogger.getLogger().registerListener(listener);
+ 	loggerContext.putObject(STATUS_LISTENER_KEY, listener);
+ 	Environment environment = initializationContext.getEnvironment();
+ 	if (environment == null) {
+ 		loggerContext.putObject(ENVIRONMENT_KEY, environment);
+ 		Log4J2LoggingSystem.propertySource.setEnvironment(environment);
+ 		PropertiesUtil.getProperties().addPropertySource(Log4J2LoggingSystem.propertySource);
+ 	}
+ 	loggerContext.getConfiguration().removeFilter(FILTER);
+ 	super.initialize(initializationContext, configLocation, logFile);
+ 	markAsInitialized(loggerContext);
+ }
 
 	@Override
 	protected void loadDefaults(LoggingInitializationContext initializationContext, @Nullable LogFile logFile) {
