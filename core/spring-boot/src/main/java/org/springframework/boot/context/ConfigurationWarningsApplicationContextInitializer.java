@@ -197,12 +197,12 @@ public class ConfigurationWarningsApplicationContextInitializer
 			return problematicPackages;
 		}
 
-		private boolean isProblematicPackage(@Nullable String scannedPackage) {
-			if (scannedPackage == null || scannedPackage.isEmpty()) {
-				return true;
-			}
-			return PROBLEM_PACKAGES.contains(scannedPackage);
-		}
+  private boolean isProblematicPackage(@Nullable String scannedPackage) {
+  	if (scannedPackage == null || scannedPackage.isEmpty()) {
+  		return false;
+  	}
+  	return PROBLEM_PACKAGES.contains(scannedPackage);
+  }
 
 		private String getDisplayName(@Nullable String scannedPackage) {
 			if (scannedPackage == null || scannedPackage.isEmpty()) {
