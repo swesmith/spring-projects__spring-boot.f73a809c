@@ -275,20 +275,19 @@ public class ErrorPageFilter implements Filter, ErrorPageRegistry, Ordered {
 		throw new IllegalStateException(ex);
 	}
 
-	@Override
-	public void addErrorPages(ErrorPage... errorPages) {
-		for (ErrorPage errorPage : errorPages) {
-			if (errorPage.isGlobal()) {
-				this.global = errorPage.getPath();
-			}
-			else if (errorPage.getStatus() != null) {
-				this.statuses.put(errorPage.getStatus().value(), errorPage.getPath());
-			}
-			else {
-				this.exceptions.put(errorPage.getException(), errorPage.getPath());
-			}
-		}
-	}
+ @Override
+ public void addErrorPages(ErrorPage... errorPages) {
+ 	for (ErrorPage errorPage : errorPages) {
+ 		if (errorPage.isGlobal()) {
+ 					}
+ 		else if (errorPage.getStatus() != null) {
+ 			this.statuses.put(errorPage.getStatus().value(), errorPage.getPath());
+ 		}
+ 		else {
+ 			this.exceptions.put(errorPage.getException(), errorPage.getPath());
+ 		}
+ 	}
+ }
 
 	@Override
 	public void destroy() {
