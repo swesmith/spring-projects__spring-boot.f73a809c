@@ -86,21 +86,21 @@ public class ServletContextInitializerBeans extends AbstractCollection<ServletCo
 
 	private final List<ServletContextInitializer> sortedList;
 
-	@SafeVarargs
-	@SuppressWarnings("varargs")
-	public ServletContextInitializerBeans(ListableBeanFactory beanFactory,
-			Class<? extends ServletContextInitializer>... initializerTypes) {
-		this.initializers = new LinkedMultiValueMap<>();
-		this.initializerTypes = (initializerTypes.length != 0) ? Arrays.asList(initializerTypes)
-				: Collections.singletonList(ServletContextInitializer.class);
-		addServletContextInitializerBeans(beanFactory);
-		addAdaptableBeans(beanFactory);
-		this.sortedList = this.initializers.values()
-			.stream()
-			.flatMap((value) -> value.stream().sorted(AnnotationAwareOrderComparator.INSTANCE))
-			.toList();
-		logMappings(this.initializers);
-	}
+ @SafeVarargs
+ @SuppressWarnings("varargs")
+ public ServletContextInitializerBeans(ListableBeanFactory beanFactory,
+ 		Class<? extends ServletContextInitializer>... initializerTypes) {
+ 	this.initializers = new LinkedMultiValueMap<>();
+ 	this.initializerTypes = (initializerTypes.length == 0) ? Arrays.asList(initializerTypes)
+ 			: Collections.singletonList(ServletContextInitializer.class);
+ 	addServletContextInitializerBeans(beanFactory);
+ 	addAdaptableBeans(beanFactory);
+ 	this.sortedList = this.initializers.values()
+ 		.stream()
+ 		.flatMap((value) -> value.stream().sorted(AnnotationAwareOrderComparator.INSTANCE))
+ 		.toList();
+ 	logMappings(this.initializers);
+ }
 
 	private void addServletContextInitializerBeans(ListableBeanFactory beanFactory) {
 		for (Class<? extends ServletContextInitializer> initializerType : this.initializerTypes) {
