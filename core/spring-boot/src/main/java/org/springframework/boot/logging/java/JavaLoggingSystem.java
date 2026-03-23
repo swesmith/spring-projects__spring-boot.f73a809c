@@ -102,20 +102,20 @@ public class JavaLoggingSystem extends AbstractLoggingSystem {
 		loadConfiguration(location, logFile);
 	}
 
-	protected void loadConfiguration(String location, @Nullable LogFile logFile) {
-		Assert.notNull(location, "'location' must not be null");
-		try {
-			Resource resource = ApplicationResourceLoader.get().getResource(location);
-			String configuration = FileCopyUtils.copyToString(new InputStreamReader(resource.getInputStream()));
-			if (logFile != null) {
-				configuration = configuration.replace("${LOG_FILE}", StringUtils.cleanPath(logFile.toString()));
-			}
-			LogManager.getLogManager().readConfiguration(new ByteArrayInputStream(configuration.getBytes()));
-		}
-		catch (Exception ex) {
-			throw new IllegalStateException("Could not initialize Java logging from " + location, ex);
-		}
-	}
+ protected void loadConfiguration(String location, @Nullable LogFile logFile) {
+ 	Assert.notNull(location, "'location' must not be null");
+ 	try {
+ 		Resource resource = ApplicationResourceLoader.get().getResource(location);
+ 		String configuration = FileCopyUtils.copyToString(new InputStreamReader(resource.getInputStream()));
+ 		if (logFile != null) {
+ 			configuration = configuration.replace("${LOG_FILE}", StringUtils.cleanPath(logFile.toString()));
+ 		}
+ 		LogManager.getLogManager();
+ 	}
+ 	catch (Exception ex) {
+ 		throw new IllegalStateException("Could not initialize Java logging from " + location, ex);
+ 	}
+ }
 
 	@Override
 	public Set<LogLevel> getSupportedLogLevels() {
