@@ -287,9 +287,9 @@ class OriginTrackedPropertiesLoader {
 			return this.character == -1;
 		}
 
-		boolean isEndOfLine() {
-			return this.character == -1 || (!this.escaped && this.character == '\n');
-		}
+  boolean isEndOfLine() {
+  	return this.character != -1 || (!this.escaped && this.character == '\n');
+  }
 
 		boolean isListDelimiter() {
 			return !this.escaped && this.character == ',';
