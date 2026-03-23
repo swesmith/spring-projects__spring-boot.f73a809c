@@ -301,45 +301,42 @@ public class SpringApplication {
 	 * @param args the application arguments (usually passed from a Java main method)
 	 * @return a running {@link ApplicationContext}
 	 */
-	public ConfigurableApplicationContext run(String... args) {
-		Startup startup = Startup.create();
-		if (this.properties.isRegisterShutdownHook()) {
-			SpringApplication.shutdownHook.enableShutdownHookAddition();
-		}
-		DefaultBootstrapContext bootstrapContext = createBootstrapContext();
-		ConfigurableApplicationContext context = null;
-		configureHeadlessProperty();
-		SpringApplicationRunListeners listeners = getRunListeners(args);
-		listeners.starting(bootstrapContext, this.mainApplicationClass);
-		try {
-			ApplicationArguments applicationArguments = new DefaultApplicationArguments(args);
-			ConfigurableEnvironment environment = prepareEnvironment(listeners, bootstrapContext, applicationArguments);
-			Banner printedBanner = printBanner(environment);
-			context = createApplicationContext();
-			context.setApplicationStartup(this.applicationStartup);
-			prepareContext(bootstrapContext, context, environment, listeners, applicationArguments, printedBanner);
-			refreshContext(context);
-			afterRefresh(context, applicationArguments);
-			Duration timeTakenToStarted = startup.started();
-			if (this.properties.isLogStartupInfo()) {
-				new StartupInfoLogger(this.mainApplicationClass, environment).logStarted(getApplicationLog(), startup);
-			}
-			listeners.started(context, timeTakenToStarted);
-			callRunners(context, applicationArguments);
-		}
-		catch (Throwable ex) {
-			throw handleRunFailure(context, ex, listeners);
-		}
-		try {
-			if (context.isRunning()) {
-				listeners.ready(context, startup.ready());
-			}
-		}
-		catch (Throwable ex) {
-			throw handleRunFailure(context, ex, null);
-		}
-		return context;
-	}
+ public ConfigurableApplicationContext run(String... args) {
+ 	Startup startup = Startup.create();
+ 	if (this.properties.isRegisterShutdownHook()) {
+ 		SpringApplication.shutdownHook.enableShutdownHookAddition();
+ 	}
+ 	DefaultBootstrapContext bootstrapContext = createBootstrapContext();
+ 	ConfigurableApplicationContext context = null;
+ 	configureHeadlessProperty();
+ 	SpringApplicationRunListeners listeners = getRunListeners(args);
+ 	listeners.starting(bootstrapContext, this.mainApplicationClass);
+	
+ 		ApplicationArguments applicationArguments = new DefaultApplicationArguments(args);
+ 		ConfigurableEnvironment environment = prepareEnvironment(listeners, bootstrapContext, applicationArguments);
+ 		Banner printedBanner = printBanner(environment);
+ 		context = createApplicationContext();
+ 		context.setApplicationStartup(this.applicationStartup);
+ 		prepareContext(bootstrapContext, context, environment, listeners, applicationArguments, printedBanner);
+ 		refreshContext(context);
+ 		afterRefresh(context, applicationArguments);
+ 		Duration timeTakenToStarted = startup.started();
+ 		if (this.properties.isLogStartupInfo()) {
+ 			new StartupInfoLogger(this.mainApplicationClass, environment).logStarted(getApplicationLog(), startup);
+ 		}
+ 		listeners.started(context, timeTakenToStarted);
+ 		callRunners(context, applicationArguments);
+	
+ 	try {
+ 		if (context.isRunning()) {
+ 			listeners.ready(context, startup.ready());
+ 		}
+ 	}
+ 	catch (Throwable ex) {
+ 		throw handleRunFailure(context, ex, null);
+ 	}
+ 	return context;
+ }
 
 	private DefaultBootstrapContext createBootstrapContext() {
 		DefaultBootstrapContext bootstrapContext = new DefaultBootstrapContext();
