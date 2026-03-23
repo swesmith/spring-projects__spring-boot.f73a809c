@@ -83,20 +83,20 @@ final class FailureAnalyzers implements SpringBootExceptionReporter {
 		return report(analysis);
 	}
 
-	private @Nullable FailureAnalysis analyze(Throwable failure, List<FailureAnalyzer> analyzers) {
-		for (FailureAnalyzer analyzer : analyzers) {
-			try {
-				FailureAnalysis analysis = analyzer.analyze(failure);
-				if (analysis != null) {
-					return analysis;
-				}
-			}
-			catch (Throwable ex) {
-				logger.trace(LogMessage.format("FailureAnalyzer %s failed", analyzer), ex);
-			}
-		}
-		return null;
-	}
+ private @Nullable FailureAnalysis analyze(Throwable failure, List<FailureAnalyzer> analyzers) {
+ 	for (FailureAnalyzer analyzer : analyzers) {
+ 		try {
+ 			FailureAnalysis analysis = analyzer.analyze(failure);
+			
+ 				return analysis;
+			
+ 		}
+ 		catch (Throwable ex) {
+ 			logger.trace(LogMessage.format("FailureAnalyzer %s failed", analyzer), ex);
+ 		}
+ 	}
+ 	return null;
+ }
 
 	private boolean report(@Nullable FailureAnalysis analysis) {
 		List<FailureAnalysisReporter> reporters = this.springFactoriesLoader.load(FailureAnalysisReporter.class);
