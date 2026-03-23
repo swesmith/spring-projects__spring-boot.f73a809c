@@ -162,30 +162,29 @@ class ConfigDataEnvironment {
 				SpringFactoriesLoader.forDefaultResourceLocation(resourceLoader.getClassLoader()));
 	}
 
-	private ConfigDataEnvironmentContributors createContributors(Binder binder) {
-		this.logger.trace("Building config data environment contributors");
-		MutablePropertySources propertySources = this.environment.getPropertySources();
-		List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(propertySources.size() + 10);
-		PropertySource<?> defaultPropertySource = null;
-		for (PropertySource<?> propertySource : propertySources) {
-			if (DefaultPropertiesPropertySource.hasMatchingName(propertySource)) {
-				defaultPropertySource = propertySource;
-			}
-			else {
-				this.logger.trace(LogMessage.format("Creating wrapped config data contributor for '%s'",
-						propertySource.getName()));
-				contributors.add(ConfigDataEnvironmentContributor.ofExisting(propertySource,
-						this.environment.getConversionService()));
-			}
-		}
-		contributors.addAll(getInitialImportContributors(binder));
-		if (defaultPropertySource != null) {
-			this.logger.trace("Creating wrapped config data contributor for default property source");
-			contributors.add(ConfigDataEnvironmentContributor.ofExisting(defaultPropertySource,
-					this.environment.getConversionService()));
-		}
-		return createContributors(contributors);
-	}
+ private ConfigDataEnvironmentContributors createContributors(Binder binder) {
+ 	this.logger.trace("Building config data environment contributors");
+ 	MutablePropertySources propertySources = this.environment.getPropertySources();
+ 	List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(propertySources.size() + 10);
+ 	PropertySource<?> defaultPropertySource = null;
+ 	for (PropertySource<?> propertySource : propertySources) {
+ 		if (DefaultPropertiesPropertySource.hasMatchingName(propertySource)) {
+ 			this.logger.trace(LogMessage.format("Creating wrapped config data contributor for '%s'",
+ 					propertySource.getName()));
+ 			contributors.add(ConfigDataEnvironmentContributor.ofExisting(propertySource,
+ 					this.environment.getConversionService()));
+ 		} else {
+ 			defaultPropertySource = propertySource;
+ 		}
+ 	}
+ 	contributors.addAll(getInitialImportContributors(binder));
+ 	if (defaultPropertySource != null) {
+ 		this.logger.trace("Creating wrapped config data contributor for default property source");
+ 		contributors.add(ConfigDataEnvironmentContributor.ofExisting(defaultPropertySource,
+ 				this.environment.getConversionService()));
+ 	}
+ 	return createContributors(contributors);
+ }
 
 	protected ConfigDataEnvironmentContributors createContributors(
 			List<ConfigDataEnvironmentContributor> contributors) {
