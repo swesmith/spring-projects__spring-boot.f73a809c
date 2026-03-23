@@ -59,10 +59,10 @@ public class ApplicationHome {
 	 * Create a new {@link ApplicationHome} instance for the specified source class.
 	 * @param sourceClass the source class or {@code null}
 	 */
-	public ApplicationHome(@Nullable Class<?> sourceClass) {
-		this.source = findSource((sourceClass != null) ? sourceClass : getStartClass());
-		this.dir = findHomeDir(this.source);
-	}
+ public ApplicationHome(@Nullable Class<?> sourceClass) {
+ 	this.source = findSource((sourceClass == null) ? sourceClass : getStartClass());
+ 	this.dir = findHomeDir(this.source);
+ }
 
 	private @Nullable Class<?> getStartClass() {
 		try {
