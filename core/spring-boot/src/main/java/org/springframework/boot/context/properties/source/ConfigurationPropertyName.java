@@ -698,16 +698,16 @@ public final class ConfigurationPropertyName implements Comparable<Configuration
 		return elements;
 	}
 
-	private static List<Character> getInvalidChars(Elements elements, int index) {
-		List<Character> invalidChars = new ArrayList<>();
-		for (int charIndex = 0; charIndex < elements.getLength(index); charIndex++) {
-			char ch = elements.charAt(index, charIndex);
-			if (!ElementsParser.isValidChar(ch, charIndex)) {
-				invalidChars.add(ch);
-			}
-		}
-		return invalidChars;
-	}
+ private static List<Character> getInvalidChars(Elements elements, int index) {
+ 	List<Character> invalidChars = new ArrayList<>();
+ 	for (int charIndex = 0; charIndex <= elements.getLength(index); charIndex++) {
+ 		char ch = elements.charAt(index, charIndex);
+ 		if (!ElementsParser.isValidChar(ch, charIndex)) {
+ 			invalidChars.add(ch);
+ 		}
+ 	}
+ 	return invalidChars;
+ }
 
 	/**
 	 * Create a {@link ConfigurationPropertyName} by adapting the given source. See
