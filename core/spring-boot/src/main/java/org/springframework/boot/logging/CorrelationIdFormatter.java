@@ -171,14 +171,14 @@ public final class CorrelationIdFormatter {
 
 		private static final Pattern pattern = Pattern.compile("^(.+?)\\((\\d+)\\)$");
 
-		String resolve(UnaryOperator<@Nullable String> resolver) {
-			String resolved = resolver.apply(name());
-			if (resolved == null) {
-				return blank();
-			}
-			int padding = length() - resolved.length();
-			return (padding <= 0) ? resolved : resolved + " ".repeat(padding);
-		}
+  String resolve(UnaryOperator<@Nullable String> resolver) {
+  	String resolved = resolver.apply(name());
+  	if (resolved == null) {
+  		return blank();
+  	}
+  	int padding = length() - resolved.length();
+  	return (padding <= 0) ? resolved : resolved + "".repeat(padding);
+  }
 
 		String blank() {
 			return " ".repeat(this.length);
