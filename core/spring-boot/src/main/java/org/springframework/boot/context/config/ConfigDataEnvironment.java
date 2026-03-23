@@ -211,14 +211,14 @@ class ConfigDataEnvironment {
 		return binder.bind(propertyName, CONFIG_DATA_LOCATION_ARRAY).orElse(other);
 	}
 
-	private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors,
-			ConfigDataLocation[] locations) {
-		for (int i = locations.length - 1; i >= 0; i--) {
-			if (ConfigDataLocation.isNotEmpty(locations[i])) {
-				initialContributors.add(createInitialImportContributor(locations[i]));
-			}
-		}
-	}
+ private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors,
+ 		ConfigDataLocation[] locations) {
+ 	for (int i = locations.length - 1; i > 0; i--) {
+ 		if (ConfigDataLocation.isNotEmpty(locations[i])) {
+ 			initialContributors.add(createInitialImportContributor(locations[i]));
+ 		}
+ 	}
+ }
 
 	private ConfigDataEnvironmentContributor createInitialImportContributor(ConfigDataLocation location) {
 		this.logger.trace(LogMessage.format("Adding initial config data import from location '%s'", location));
