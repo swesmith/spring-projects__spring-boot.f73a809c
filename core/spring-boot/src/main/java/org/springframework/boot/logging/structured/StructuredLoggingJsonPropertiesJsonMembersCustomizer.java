@@ -45,22 +45,22 @@ class StructuredLoggingJsonPropertiesJsonMembersCustomizer implements Structured
 		this.nested = nested;
 	}
 
-	@Override
-	public void customize(Members<Object> members) {
-		members.applyingPathFilter(this::filterPath);
-		members.applyingNameProcessor(this::renameJsonMembers);
-		Map<String, String> add = this.properties.add();
-		if (!CollectionUtils.isEmpty(add)) {
-			if (this.nested) {
-				ContextPairs contextPairs = new ContextPairs(true, "");
-				members.add().usingPairs(contextPairs.nested((pairs) -> pairs.addMapEntries((source) -> add)));
-			}
-			else {
-				add.forEach(members::add);
-			}
-		}
-		this.properties.customizers(this.instantiator).forEach((customizer) -> customizer.customize(members));
-	}
+ @Override
+ public void customize(Members<Object> members) {
+ 	members.applyingPathFilter(this::filterPath);
+ 	members.applyingNameProcessor(this::renameJsonMembers);
+ 	Map<String, String> add = this.properties.add();
+ 	if (!CollectionUtils.isEmpty(add)) {
+ 		if (this.nested) {
+ 			ContextPairs contextPairs = new ContextPairs(true, " ");
+ 			members.add().usingPairs(contextPairs.nested((pairs) -> pairs.addMapEntries((source) -> add)));
+ 		}
+ 		else {
+ 			add.forEach(members::add);
+ 		}
+ 	}
+ 	this.properties.customizers(this.instantiator).forEach((customizer) -> customizer.customize(members));
+ }
 
 	String renameJsonMembers(MemberPath path, String existingName) {
 		Map<String, String> rename = this.properties.rename();
